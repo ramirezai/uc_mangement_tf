@@ -4,15 +4,15 @@
 # =============================================================================
 
 # Optional: pin auth explicitly instead of env vars.
-databricks_profile = "joel-sts-demo"
+databricks_profile = "DEFAULT" # your ~/.databrickscfg workspace profile
 
 # SQL warehouse used to bootstrap ABAC UDFs (only needed if abac_bootstrap_functions is set).
-warehouse_id = "9ea508f959068170"
+warehouse_id = "<your-sql-warehouse-id>"
 
 # Account-level auth for budget policies. Required if budget_policies is non-empty.
 # Find the account ID in the account console (top-right menu). Auth must be account-admin.
-# databricks_account_id      = "0d26daa6-5e44-4c97-a497-ef015f91254a"
-databricks_account_profile = "joel-account-sts-demo" # a ~/.databrickscfg profile pointing at the account host
+# databricks_account_id      = "<your-account-id>"
+# databricks_account_profile = "ACCOUNT" # a ~/.databrickscfg profile pointing at the account host
 
 # ---- Catalogs ----
 # A catalog is bound to storage via `storage_root` (a cloud path), NOT by naming
@@ -28,7 +28,7 @@ catalogs = {
 
     # Managed location for this catalog. Must be a path covered by an existing
     # external location + storage credential. Leave commented to use metastore default.
-    storage_root = "s3://joelstsdemobucket/"
+    # storage_root = "s3://my-uc-bucket/catalogs/dev_analytics"
   }
 }
 
