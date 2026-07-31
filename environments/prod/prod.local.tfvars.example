@@ -1,0 +1,33 @@
+# -----------------------------------------------------------------------------
+# LOCAL OVERRIDES for the PROD environment — real, workspace-specific values.
+#
+# HOW TO USE:
+#   1. Copy this file to `prod.local.tfvars` (that name is git-ignored):
+#         cp prod.local.tfvars.example prod.local.tfvars
+#   2. Fill in your real values below.
+#   3. Pass BOTH var-files on every command, local one LAST so it wins:
+#         terraform plan  -var-file=prod.tfvars -var-file=prod.local.tfvars
+#         terraform apply -var-file=prod.tfvars -var-file=prod.local.tfvars
+#
+# Only override the variables you actually need.
+# -----------------------------------------------------------------------------
+
+# Auth
+databricks_profile = "your-prod-workspace-profile"
+
+# SQL warehouse for ABAC UDF/table bootstrap
+warehouse_id = "your-prod-sql-warehouse-id"
+
+# Account-level auth (only if you enable budget_policies)
+# databricks_account_id      = "your-account-id"
+# databricks_account_profile = "your-account-profile"
+
+# Catalog managed storage (must be covered by an existing external location)
+# catalogs = {
+#   "prod_analytics" = {
+#     comment        = "Production analytics catalog"
+#     isolation_mode = "ISOLATED"
+#     force_destroy  = false
+#     storage_root   = "s3://your-prod-bucket/catalogs/prod_analytics"
+#   }
+# }

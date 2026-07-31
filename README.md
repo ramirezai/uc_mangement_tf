@@ -55,6 +55,25 @@ export DATABRICKS_TOKEN="dapi..."
 
 …or set `databricks_profile = "<profile>"` in your tfvars to use `~/.databrickscfg`.
 
+## Real values: local overrides (git-ignored)
+
+The committed `dev.tfvars` / `prod.tfvars` use **placeholders** (e.g.
+`warehouse_id = "<your-sql-warehouse-id>"`) so no real infrastructure
+identifiers live in git. Put your real values in a **local override file** that
+is git-ignored, and pass both files to Terraform (the local one last, so it
+wins):
+
+```bash
+cd environments/dev
+cp dev.local.tfvars.example dev.local.tfvars   # fill in your real values
+# dev.local.tfvars is git-ignored (*.local.tfvars) — it is never committed
+```
+
+Terraform applies `-var-file` flags in order, last one wins, so
+`dev.local.tfvars` overrides matching keys in `dev.tfvars`. Override only the
+variables you need (auth profile, warehouse_id, storage_root, …); everything
+else falls back to `dev.tfvars`.
+
 ## Usage
 
 ```bash
@@ -63,14 +82,19 @@ cd environments/dev
 # 1. Initialize (installs providers; state is local in this directory)
 terraform init
 
-# 2. Review the plan (creates catalogs, schemas, clusters, policies, grants, ABAC)
-terraform plan -var-file=dev.tfvars
+# 2. Review the plan. Pass the base file THEN your local overrides.
+terraform plan  -var-file=dev.tfvars -var-file=dev.local.tfvars
 
 # 3. Apply
-terraform apply -var-file=dev.tfvars
+terraform apply -var-file=dev.tfvars -var-file=dev.local.tfvars
 ```
 
-Prod is identical from `environments/prod` with `-var-file=prod.tfvars`.
+Prod is identical from `environments/prod` with
+`-var-file=prod.tfvars -var-file=prod.local.tfvars`.
+
+> If you don't use a local override file, drop the second `-var-file` and edit
+> the placeholders in `dev.tfvars` directly — but then take care not to commit
+> real values.
 
 ## New to Terraform? Start here
 

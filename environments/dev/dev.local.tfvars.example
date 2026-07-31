@@ -1,0 +1,35 @@
+# -----------------------------------------------------------------------------
+# LOCAL OVERRIDES for the DEV environment — real, workspace-specific values.
+#
+# HOW TO USE:
+#   1. Copy this file to `dev.local.tfvars` (that name is git-ignored, so your
+#      real values are NEVER committed):
+#         cp dev.local.tfvars.example dev.local.tfvars
+#   2. Fill in your real values below.
+#   3. Pass BOTH var-files on every command, local one LAST so it wins:
+#         terraform plan  -var-file=dev.tfvars -var-file=dev.local.tfvars
+#         terraform apply -var-file=dev.tfvars -var-file=dev.local.tfvars
+#
+# Only override the variables you actually need. Anything you omit falls back to
+# the placeholder/default in dev.tfvars.
+# -----------------------------------------------------------------------------
+
+# Auth
+databricks_profile = "your-workspace-profile"
+
+# SQL warehouse for ABAC UDF/table bootstrap
+warehouse_id = "your-sql-warehouse-id"
+
+# Account-level auth (only if you enable budget_policies)
+# databricks_account_id      = "your-account-id"
+# databricks_account_profile = "your-account-profile"
+
+# Catalog managed storage (must be covered by an existing external location)
+# catalogs = {
+#   "dev_analytics" = {
+#     comment        = "Dev analytics catalog"
+#     isolation_mode = "OPEN"
+#     force_destroy  = true
+#     storage_root   = "s3://your-bucket/catalogs/dev_analytics"
+#   }
+# }
